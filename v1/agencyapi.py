@@ -23,20 +23,21 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
     auth_token = Piroty_token
     # ======================================
 
-    userr_name = "test-agency-to-test-api-conection"
-    passwords = "Usman@112"
-    User_id = "6387"
-    Client_id = "5636"
+    userr_name = "aitest-agency-api-admin"
+    pass_word = "lWaBC47yRkW4!ai4"
+    User_id = "4440"
+    Client_id = "4815"
 
     # ===========================================
 
     Campaign_StatuS = f'{Campaign_StatuSs}'
     # (API must have for 8 key)
-    Campaign_ITd = "41219" #use able43187
+    Campaign_ITd = "48366" #use able43187
     # (API must have for last key)
-    Campaign_IFrf = "41218" #use able
+    Campaign_IFrf = "48367" #use able
     # (API must have Business Auth)
-    Campaign_IHrt = "41217" #use able
+    Campaign_IHrt = "41706" #use able
+    key_keyword = "41706"
     
     Keyword_neww = f"{keywordname_Id}new"
     # Client name which is used to create new client
@@ -271,8 +272,8 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                     try:
                         from flask_login import current_user
                         from app import db
-                        from import_csv import save_api_log
-                        save_api_log(
+                        from import_csv import save_staging_log
+                        save_staging_log(
                             db.session,
                             current_user.id,
                             description,
@@ -387,7 +388,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "params": 
                         {
                         "user_name": userr_name,
-                        "password": passwords
+                        "password": pass_word
                         }
             },
             
@@ -397,8 +398,8 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "method": "POST",
                 "params": 
                         {
-                        "user_name": "Aimalraza_",
-                        "password": "Aimal@11"
+                        "user_name": "usman_",
+                        "password": "Usman@11"
                         }
             },
             
@@ -408,7 +409,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "method": "POST",
                 "params": 
                         {
-                        "user_name": "Aimalraza_22",
+                        "user_name": "usman_22",
                         "password": "Usman@1"
                         }
             },
@@ -655,19 +656,19 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
             # # ======================================
             {
                 "description": "Get Campaign Map Rank Score by providing Campaign id",
-                "url": f"{base_url}graphs/campaign-map-rank-score/40779/",
+                "url": f"{base_url}graphs/campaign-map-rank-score/{key_keyword}/",
                 "method": "GET",
                 "params":None
             },
             {
                 "description": "Get Keyword Map Rank Score by providing Campaign id and keyword name",
-                "url": f"{base_url}graphs/keyword-map-rank-score/40779/software company",
+                "url": f"{base_url}graphs/keyword-map-rank-score/{key_keyword}/software company",
                 "method": "GET",
                 "params":None
             },
             {
                 "description": "Get Competitor Map Rank Score by providing Campaign id and keyword name",
-                "url": f"{base_url}graphs/competitor-map-rank-score/40779/software company",
+                "url": f"{base_url}graphs/competitor-map-rank-score/{key_keyword}/software company",
                 "method": "GET",
                 "params":None
             },
