@@ -8,6 +8,24 @@ def _clip(value, limit):
     return str(value)[:limit]
 
 
+def save_staging_log(session, user_id, description, api, method, response_code, result_according_to_response, response_time, response_message, response_data, payload_data, response_data_result):
+    entry = stagingapiaResponse(
+        user_id=user_id,
+        description=_clip(description, 256),
+        api=_clip(api, 512),
+        method=_clip(method, 128),
+        response_code=int(response_code) if response_code not in (None, "") else None,
+        result_according_to_response=_clip(result_according_to_response, 256),
+        response_time=float(response_time) if response_time not in (None, "") else None,
+        response_message=_clip(response_message, 1024),
+        response_data=_clip(response_data, 60000),
+        payload_data=_clip(payload_data, 60000),
+        response_data_result=_clip(response_data_result, 256),
+    )
+    session.add(entry)
+    session.commit()
+
+
 def save_api_log(session, user_id, description, api, method, response_code, result_according_to_response, response_time, response_message, response_data, payload_data, response_data_result):
     entry = ApiResponse(
         user_id=user_id,

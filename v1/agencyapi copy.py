@@ -5,7 +5,7 @@ import time, tokenapi
 from flask import  request
 from datetime import date
 
-base_url = tokenapi.base_url
+base_url = tokenapi.staging_base_url
 
 today = date.today().strftime("%Y-%m-%d")
 
@@ -23,20 +23,21 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
     auth_token = Piroty_token
     # ======================================
 
-    userr_name = "test-agency-to-test-api-conection"
-    passwords = "Usman@112"
-    User_id = "4440"
-    Client_id = "4815"
+    userr_name = "New_test_new_agency"
+    pass_word = "Usman@112"
+    User_id = "6340"
+    Client_id = "5626"
 
     # ===========================================
-    
+
     Campaign_StatuS = f'{Campaign_StatuSs}'
     # (API must have for 8 key)
-    Campaign_ITd = "48366" #use able43187
+    Campaign_ITd = "41219" #use able43187
     # (API must have for last key)
-    Campaign_IFrf = "48367" #use able
+    Campaign_IFrf = "41181" #use able
     # (API must have Business Auth)
-    Campaign_IHrt = "41706" #use able
+    Campaign_IHrt = "41180" #use able
+    key_keyword = "41180"
     
     Keyword_neww = f"{keywordname_Id}new"
     # Client name which is used to create new client
@@ -146,7 +147,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 }
 
                 try:
-                    print(f"\nAPI Description: {description}\n")
+                    print(f"\nAPI Description: {description}\n", flush=True)
                     start_time = time.time()
 
                     response = requests.request(method, url, json=params, headers=headers)
@@ -255,16 +256,39 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                                 response_result,
                             ]
                         )
-                    # Print the results in the terminal
-                    # print(
-                    #     f"API: {url}, Method: {method}, Response Code: {response_code}, Result (according to response code): {result_according_to_response_code}, "
-                    #     f"Response Time: {response_time:.2f}, Response Message: {response_message}, Response Data: {response_data},Payload Data: {params}, Response Data Result: {response_result}"
-                    # )
-                    print("===================================")    
-                    print("         ")
-                    print(f"API: {url}, Response Code: {response_code}, Response Data: {response_data}")
-                    print("===================================") 
-                    print("        ")
+                    csvfile.flush()
+                    print("===================================", flush=True)
+                    print("         ", flush=True)
+                    print(
+                        f"API: {url}, Method: {method}, Response Code: {response_code}, "
+                        f"Result (according to response code): {result_according_to_response_code}, "
+                        f"Response Time: {response_time:.2f}, Response Message: {response_message}, "
+                        f"Response Data: {response_data}, Payload Data: {params}, "
+                        f"Response Data Result: {response_result}",
+                        flush=True,
+                    )
+                    print("===================================", flush=True)
+                    print("        ", flush=True)
+                    try:
+                        from flask_login import current_user
+                        from app import db
+                        from import_csv import save_staging_log
+                        save_staging_log(
+                            db.session,
+                            current_user.id,
+                            description,
+                            url,
+                            method,
+                            response_code,
+                            result_according_to_response_code,
+                            response_time,
+                            response_message,
+                            response_data,
+                            params,
+                            response_result,
+                        )
+                    except Exception as log_error:
+                        print(f"Could not save log: {log_error}", flush=True)
                     time.sleep(10)  
 
                 except Exception as e:
@@ -364,7 +388,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "params": 
                         {
                         "user_name": userr_name,
-                        "password": passwords
+                        "password": pass_word
                         }
             },
             
@@ -374,8 +398,8 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "method": "POST",
                 "params": 
                         {
-                        "user_name": "Aimalraza_",
-                        "password": "Aimal@11"
+                        "user_name": "usman_",
+                        "password": "Usman@11"
                         }
             },
             
@@ -385,7 +409,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
                 "method": "POST",
                 "params": 
                         {
-                        "user_name": "Aimalraza_22",
+                        "user_name": "usman_22",
                         "password": "Usman@1"
                         }
             },
@@ -632,19 +656,19 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
             # # ======================================
             {
                 "description": "Get Campaign Map Rank Score by providing Campaign id",
-                "url": f"{base_url}graphs/campaign-map-rank-score/40779/",
+                "url": f"{base_url}graphs/campaign-map-rank-score/{key_keyword}/",
                 "method": "GET",
                 "params":None
             },
             {
                 "description": "Get Keyword Map Rank Score by providing Campaign id and keyword name",
-                "url": f"{base_url}graphs/keyword-map-rank-score/40779/software company",
+                "url": f"{base_url}graphs/keyword-map-rank-score/{key_keyword}/software company",
                 "method": "GET",
                 "params":None
             },
             {
                 "description": "Get Competitor Map Rank Score by providing Campaign id and keyword name",
-                "url": f"{base_url}graphs/competitor-map-rank-score/40779/software company",
+                "url": f"{base_url}graphs/competitor-map-rank-score/{key_keyword}/software company",
                 "method": "GET",
                 "params":None
             },
@@ -1137,7 +1161,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
         ] # Your API list
 
     # Call the function to hit the APIs and save the results
-    result_file = "API_result.csv"
+    result_file = "Staging_API_result.csv"
     hit_apis_and_save_results(api_list, auth_token, result_file)
 
     # Read the CSV file and convert its content into a list of lists

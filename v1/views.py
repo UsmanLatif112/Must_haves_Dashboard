@@ -1,3 +1,4 @@
+import importlib
 import traceback,csv,os
 from traffic import *
 from lib.page import *
@@ -240,33 +241,41 @@ def staging_agency_script():
         # Retrieve data for the current date for all users
         stagingapiaResponse_list = stagingapiaResponse.query.filter(
             func.date(stagingapiaResponse.created_at) == current_date_
-        ).order_by(stagingapiaResponse.created_at.desc()).all()[:75]
+        ).order_by(stagingapiaResponse.created_at.desc()).all()[:120]
         
         # If no data for the current date, retrieve the most recent data for all users
         if not stagingapiaResponse_list:
             stagingapiaResponse_list = stagingapiaResponse.query.order_by(
                 stagingapiaResponse.created_at.desc()
-            ).all()[:75]
+            ).all()[:120]
     else:
         # Retrieve data for the current date filtered by the logged-in user
         stagingapiaResponse_list = stagingapiaResponse.query.filter(
             func.date(stagingapiaResponse.created_at) == current_date_,
             stagingapiaResponse.user_id == user_id
-        ).order_by(stagingapiaResponse.created_at.desc()).all()[:75]
+        ).order_by(stagingapiaResponse.created_at.desc()).all()[:120]
         
         # If no data for the current date, retrieve the most recent data for the logged-in user
         if not stagingapiaResponse_list:
             stagingapiaResponse_list = stagingapiaResponse.query.filter_by(
                 user_id=user_id
-            ).order_by(stagingapiaResponse.created_at.desc()).all()[:75]
+            ).order_by(stagingapiaResponse.created_at.desc()).all()[:120]
 
     return render_template("staging_agency_script.html", stagingapiaResponses=stagingapiaResponse_list, user_email=user_email)
+
+def _load_agencyapi_copy():
+    path = os.path.join(os.path.dirname(__file__), "agencyapi copy.py")
+    spec = importlib.util.spec_from_file_location("agencyapi_copy", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
 
 @app.route("/Staging_agencyapi_script", methods=["POST"])
 @login_required
 def Staging_agencyapi_script():
     try:
-        from Staging_agencyapi import init_the_testing
+        init_the_testing = _load_agencyapi_copy().init_the_testing
 
         # Call a function that initializes testing and returns data
         campaign_id = request.form.get("C_id")
@@ -279,16 +288,9 @@ def Staging_agencyapi_script():
         print(f'{Campaign_Status}')
         # Pass these IDs to the init_the_testing function
         result_content = init_the_testing(campaign_id,business_id,keywordname_id,Campaign_Status)
-        
-        # Commit the API responses to the database
-        db.session.commit()
-        
-        # Import the CSV file data into the database, now passing the user_id
-        csv_file_path = "Staging_API_result.csv"
-        import_staging_csv_to_db(db.session, csv_file_path, current_user.id)
-        
-        # Delete the CSV file after import
-        delete_file_if_exists(csv_file_path)
+
+        # Each staging result is saved as it finishes.
+        delete_file_if_exists("Staging_API_result.csv")
 
         # Return the results as JSON
         return jsonify(result_content)
