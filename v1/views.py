@@ -1,4 +1,3 @@
-import importlib
 import traceback,csv,os
 from traffic import *
 from lib.page import *
@@ -263,19 +262,11 @@ def staging_agency_script():
 
     return render_template("staging_agency_script.html", stagingapiaResponses=stagingapiaResponse_list, user_email=user_email)
 
-def _load_agencyapi_copy():
-    path = os.path.join(os.path.dirname(__file__), "agencyapi copy.py")
-    spec = importlib.util.spec_from_file_location("agencyapi_copy", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 @app.route("/Staging_agencyapi_script", methods=["POST"])
 @login_required
 def Staging_agencyapi_script():
     try:
-        init_the_testing = _load_agencyapi_copy().init_the_testing
+        from agencyapi_staging import init_the_testing
 
         # Call a function that initializes testing and returns data
         campaign_id = request.form.get("C_id")

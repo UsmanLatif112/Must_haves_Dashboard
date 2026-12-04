@@ -1,6 +1,6 @@
 # Production host used by agencyapi.py
-base_url = "http://195.88.87.194:8010/"
-# Staging host used by the staging agency script
+base_url = "https://agency.beyondlocal.ai/"
+# Staging host used by agencyapi_staging.py
 staging_base_url = "https://agency.staging.beyondlocal.ai/"
 
 # role_id2_adminuser= "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBSS1URVNULUFjY291bnRBZG1pbi0wMi0xOS0wNi0yNiIsIlRPS0VOIjoiZXlKaGJHY2lPaUpJVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnpkV0lpT2lKQlNTMVVSVk5VTFVGalkyOTFiblJCWkcxcGJpMHdNaTB4T1Mwd05pMHlOaUlzSW5OamIzQmxjeUk2VzEwc0ltbGtJam8yTURVeUxDSmxlSEFpT2pFNU1EZ3dNREF5TWpkOS51MnRUWnEwd2hfV25rMi13ay1iZFdZNHdueHhqYmVBODJ6SHJia1lEN0ZNIiwiZXhwIjoyMDk3MjE2MjI3fQ.L85pULL4tAp6sSPJGV0p52iED82xk5J4AXELInpq8aM"

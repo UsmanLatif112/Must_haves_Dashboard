@@ -14,7 +14,7 @@ campaign_id_placeholderr = None
 campaign_id_placeholdertt = None
 campaign_id_placeholdcd = None
 def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status):
-    Piroty_token = tokenapi.role_id2_adminuser
+    Piroty_token = tokenapi.role_id2_Staging
     Campaign_IDd = str(campaign_id)
     business_CID_Id = str(business_id)
     keywordname_Id = str(keywordname_id).lower()
@@ -32,7 +32,7 @@ def init_the_testing(campaign_id, business_id , keywordname_id, Campaign_Status)
 
     Campaign_StatuS = f'{Campaign_StatuSs}'
     # (API must have for 8 key)
-    Campaign_ITd = "41219" #use able43187
+    Campaign_ITd = "41182" #use able43187
     # (API must have for last key)
     Campaign_IFrf = "41181" #use able
     # (API must have Business Auth)
